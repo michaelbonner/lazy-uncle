@@ -3,7 +3,6 @@ import MainLayout from "../../../components/layout/MainLayout";
 import { auth } from "../../../lib/auth";
 import type { GetServerSideProps, NextPage } from "next";
 import dynamic from "next/dynamic";
-import Head from "next/head";
 
 const SharingLinkManager = dynamic(
   () => import("../../../components/SharingLinkManager"),
@@ -48,9 +47,6 @@ const ToolPage: NextPage<{ section: ToolSection }> = ({ section }) => {
   return (
     <MainLayout title={`${title} | Lazy Uncle`} description={description}>
       <main className="mx-auto max-w-7xl px-5 pb-16 sm:px-8 lg:px-12">
-        <Head>
-          <meta name="robots" content="noindex, nofollow" />
-        </Head>
         <div className="py-7 sm:py-12">
           <p className="text-sm font-medium tracking-[0.12em] text-accent-deep uppercase">
             Your people
