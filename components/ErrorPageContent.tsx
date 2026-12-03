@@ -1,5 +1,4 @@
 import PublicLayout from "./layout/PublicLayout";
-import Head from "next/head";
 import { ReactNode } from "react";
 
 // Pages Router wrapper for error pages. Uses PublicLayout rather than
@@ -14,9 +13,6 @@ const ErrorPageContent = ({
   title: string;
 }) => (
   <PublicLayout title={`${title} | Lazy Uncle`}>
-    <Head>
-      <meta name="robots" content="noindex" />
-    </Head>
     {children}
   </PublicLayout>
 );

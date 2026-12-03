@@ -22,6 +22,8 @@ const PublicLayout = ({
         <link rel="icon" href="https://www.lazyuncle.net/favicon.png" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="color-scheme" content="light only" />
+        {/* Only private share links and error pages use this layout */}
+        <meta name="robots" content="noindex" />
         <link
           rel="canonical"
           href={`https://www.lazyuncle.net${router.asPath}`}

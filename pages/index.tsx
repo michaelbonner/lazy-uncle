@@ -1,3 +1,4 @@
+import StructuredData from "../components/StructuredData";
 import Welcome from "../components/Welcome";
 import MainLayout from "../components/layout/MainLayout";
 import { auth } from "../lib/auth";
@@ -10,6 +11,7 @@ export const HomePage: NextPage = () => {
       description="Keep track of birthdays easily with Lazy Uncle. Free app to manage reminders for family and friends. Sign in with GitHub or Google to get started."
     >
       <main>
+        <StructuredData />
         <Welcome />
       </main>
     </MainLayout>
