@@ -6,15 +6,18 @@ import { GetServerSidePropsContext, NextPage } from "next";
 
 export const HomePage: NextPage = () => {
   return (
-    <MainLayout
-      title="Lazy Uncle: Simple Free Birthday Reminder App"
-      description="Keep track of birthdays easily with Lazy Uncle. Free app to manage reminders for family and friends. Sign in with Google, GitHub, or an email link to get started."
-    >
-      <main>
-        <StructuredData />
-        <Welcome />
-      </main>
-    </MainLayout>
+    <>
+      {/* Outside MainLayout: its children are ClientOnly, and crawlers need this in the server HTML */}
+      <StructuredData />
+      <MainLayout
+        title="Lazy Uncle: Simple Free Birthday Reminder App"
+        description="Keep track of birthdays easily with Lazy Uncle. Free app to manage reminders for family and friends. Sign in with Google, GitHub, or an email link to get started."
+      >
+        <main>
+          <Welcome />
+        </main>
+      </MainLayout>
+    </>
   );
 };
 

@@ -19,8 +19,9 @@ const MainLayout = ({
 }) => {
   const { data: session, isPending } = authClient.useSession();
   const router = useRouter();
-  // Drop query/hash so ?source=pwa and similar don't create duplicate URLs
-  const pageUrl = `https://www.lazyuncle.net${router.asPath.split(/[?#]/)[0]}`;
+  // Drop query/hash and trailing slash (skipTrailingSlashRedirect is on) so
+  // ?source=pwa or /features/ don't create duplicate URLs
+  const pageUrl = `https://www.lazyuncle.net${router.asPath.split(/[?#]/)[0].replace(/(.)\/+$/, "$1")}`;
   const [isSignInOpen, setIsSignInOpen] = useState(false);
 
   useEffect(() => {
@@ -48,16 +49,10 @@ const MainLayout = ({
         {router.pathname.startsWith("/birthdays") && (
           <meta name="robots" content="noindex, nofollow" />
         )}
-        <link
-          rel="canonical"
-          href={pageUrl}
-        />
+        <link rel="canonical" href={pageUrl} />
 
         {/* Open Graph */}
-        <meta
-          property="og:url"
-          content={pageUrl}
-        />
+        <meta property="og:url" content={pageUrl} />
         <meta property="og:type" content="website" />
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
@@ -68,7 +63,10 @@ const MainLayout = ({
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:image" content="https://www.lazyuncle.net/og-image.png" />
+        <meta
+          name="twitter:image"
+          content="https://www.lazyuncle.net/og-image.png"
+        />
 
         {/* PWA */}
         <link rel="manifest" href="/site.webmanifest" />
