@@ -12,6 +12,8 @@ const PublicLayout = ({
   title?: string;
 }) => {
   const router = useRouter();
+  // Drop query/hash so ?source=pwa and similar don't create duplicate URLs
+  const pageUrl = `https://www.lazyuncle.net${router.asPath.split(/[?#]/)[0]}`;
 
   return (
     <div className="flex min-h-dvh flex-col bg-paper text-ink antialiased">
@@ -26,13 +28,13 @@ const PublicLayout = ({
         <meta name="robots" content="noindex" />
         <link
           rel="canonical"
-          href={`https://www.lazyuncle.net${router.asPath}`}
+          href={pageUrl}
         />
 
         {/* Open Graph */}
         <meta
           property="og:url"
-          content={`https://www.lazyuncle.net${router.asPath}`}
+          content={pageUrl}
         />
         <meta property="og:type" content="website" />
         <meta property="og:title" content={title} />

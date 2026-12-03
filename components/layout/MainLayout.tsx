@@ -19,6 +19,8 @@ const MainLayout = ({
 }) => {
   const { data: session, isPending } = authClient.useSession();
   const router = useRouter();
+  // Drop query/hash so ?source=pwa and similar don't create duplicate URLs
+  const pageUrl = `https://www.lazyuncle.net${router.asPath.split(/[?#]/)[0]}`;
   const [isSignInOpen, setIsSignInOpen] = useState(false);
 
   useEffect(() => {
@@ -42,15 +44,19 @@ const MainLayout = ({
         <link rel="icon" href="https://www.lazyuncle.net/favicon.png" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="color-scheme" content="light only" />
+        {/* Signed-in app pages are private */}
+        {router.pathname.startsWith("/birthdays") && (
+          <meta name="robots" content="noindex, nofollow" />
+        )}
         <link
           rel="canonical"
-          href={`https://www.lazyuncle.net${router.asPath}`}
+          href={pageUrl}
         />
 
         {/* Open Graph */}
         <meta
           property="og:url"
-          content={`https://www.lazyuncle.net${router.asPath}`}
+          content={pageUrl}
         />
         <meta property="og:type" content="website" />
         <meta property="og:title" content={title} />

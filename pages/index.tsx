@@ -8,7 +8,7 @@ export const HomePage: NextPage = () => {
   return (
     <MainLayout
       title="Lazy Uncle: Simple Free Birthday Reminder App"
-      description="Keep track of birthdays easily with Lazy Uncle. Free app to manage reminders for family and friends. Sign in with GitHub or Google to get started."
+      description="Keep track of birthdays easily with Lazy Uncle. Free app to manage reminders for family and friends. Sign in with Google, GitHub, or an email link to get started."
     >
       <main>
         <StructuredData />
