@@ -6,7 +6,7 @@ import {
   TransitionChild,
 } from "@headlessui/react";
 import { HiX } from "react-icons/hi";
-import { MagicLinkForm, OAuthRow } from "./SignInForm";
+import { SignInMethods } from "./SignInForm";
 
 const SignInDialog = ({
   isOpen,
@@ -49,8 +49,8 @@ const SignInDialog = ({
                       Sign in to Lazy Uncle
                     </DialogTitle>
                     <p className="mt-2 text-sm text-ink-soft">
-                      Get a magic link by email, or continue with Google or
-                      GitHub.
+                      Get a magic link by email, use a passkey, or continue with
+                      Google or GitHub.
                     </p>
                   </div>
                   <button
@@ -63,8 +63,7 @@ const SignInDialog = ({
                   </button>
                 </div>
                 <div className="mt-6 flex flex-col gap-3">
-                  <MagicLinkForm idPrefix="dialog" />
-                  <OAuthRow />
+                  <SignInMethods idPrefix="dialog" onSuccess={handleClose} />
                 </div>
               </DialogPanel>
             </TransitionChild>

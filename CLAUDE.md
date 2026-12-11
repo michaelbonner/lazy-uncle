@@ -240,6 +240,7 @@ BETTER_AUTH_SECRET=                     # Session encryption key (generate with 
 BETTER_AUTH_URL=http://localhost:3000   # Base URL
 
 # Optional
+PASSKEY_RP_ID=                          # Pin WebAuthn RP ID (e.g. lazyuncle.net in prod; defaults to BETTER_AUTH_URL host)
 RESEND_API_KEY=                         # Email service (falls back to console.log)
 NEXT_PUBLIC_POSTHOG_KEY=                # Analytics (optional)
 ```

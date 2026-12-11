@@ -233,7 +233,7 @@ describe("NotificationService", () => {
         email: "user@example.com",
         name: "Test User",
         id: "user123",
-        emailVerified: false,
+        emailVerified: true,
         image: null,
         createdAt: new Date(),
         updatedAt: new Date(),
@@ -249,6 +249,33 @@ describe("NotificationService", () => {
       expect(consoleSpy).toHaveBeenCalledWith(
         "Subject: A birthday to review on Lazy Uncle",
       );
+    });
+
+    it("should not send notification when user email is not verified", async () => {
+      mockDb.query.notificationPreferences.findFirst.mockResolvedValue({
+        emailNotifications: true,
+        summaryNotifications: false,
+        id: "pref-1",
+        userId: "user123",
+        birthdayReminders: false,
+      });
+
+      mockDb.query.users.findFirst.mockResolvedValue({
+        email: "unverified@example.com",
+        name: "Unverified User",
+        id: "user123",
+        emailVerified: false,
+        image: null,
+        createdAt: new Date(),
+        updatedAt: new Date(),
+      });
+
+      await notificationService.sendSubmissionNotification(
+        "user123",
+        mockSubmissionData,
+      );
+
+      expect(consoleSpy).not.toHaveBeenCalledWith("=== EMAIL NOTIFICATION ===");
     });
 
     it("should not send notification when email notifications are disabled", async () => {
@@ -304,7 +331,7 @@ describe("NotificationService", () => {
         email: "user@example.com",
         name: "Test User",
         id: "user123",
-        emailVerified: false,
+        emailVerified: true,
         image: null,
         createdAt: new Date(),
         updatedAt: new Date(),
@@ -344,7 +371,7 @@ describe("NotificationService", () => {
         email: "user@example.com",
         name: null,
         id: "user123",
-        emailVerified: false,
+        emailVerified: true,
         image: null,
         createdAt: new Date(),
         updatedAt: new Date(),
@@ -398,7 +425,7 @@ describe("NotificationService", () => {
         email: "user@example.com",
         name: "Test User",
         id: "user123",
-        emailVerified: false,
+        emailVerified: true,
         image: null,
         createdAt: new Date(),
         updatedAt: new Date(),
@@ -463,7 +490,7 @@ describe("NotificationService", () => {
         email: "user@example.com",
         name: "Test User",
         id: "user123",
-        emailVerified: false,
+        emailVerified: true,
         image: null,
         createdAt: new Date(),
         updatedAt: new Date(),
@@ -506,7 +533,7 @@ describe("NotificationService", () => {
         email: "user@example.com",
         name: "Test User",
         id: "user123",
-        emailVerified: false,
+        emailVerified: true,
         image: null,
         createdAt: new Date(),
         updatedAt: new Date(),
@@ -542,7 +569,7 @@ describe("NotificationService", () => {
         email: "user@example.com",
         name: "Test User",
         id: "user123",
-        emailVerified: false,
+        emailVerified: true,
         image: null,
         createdAt: new Date(),
         updatedAt: new Date(),

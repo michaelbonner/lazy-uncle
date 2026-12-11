@@ -1,4 +1,4 @@
-import { MagicLinkForm, OAuthRow } from "./SignInForm";
+import { SignInMethods } from "./SignInForm";
 import Link from "next/link";
 
 const DatePreview = () => (
@@ -69,10 +69,7 @@ const Welcome = () => (
             <p className="mb-3 text-sm font-medium text-cream">
               Start with your email
             </p>
-            <MagicLinkForm idPrefix="hero" />
-            <div className="mt-5">
-              <OAuthRow light />
-            </div>
+            <SignInMethods idPrefix="hero" light rowClassName="mt-5" />
             <p className="mt-5 text-sm text-cream/70">
               Free to use. No ads. No credit card.
             </p>

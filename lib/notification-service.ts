@@ -69,11 +69,18 @@ export class NotificationService {
       // Get user email
       const user = await db.query.users.findFirst({
         where: eq(users.id, userId),
-        columns: { email: true, name: true },
+        columns: { email: true, name: true, emailVerified: true },
       });
 
       if (!user?.email) {
         console.error(`No email found for user ${userId}`);
+        return;
+      }
+
+      if (!user.emailVerified) {
+        console.log(
+          `Skipping submission notification for unverified user ${userId}`,
+        );
         return;
       }
 
@@ -118,11 +125,18 @@ export class NotificationService {
 
       const user = await db.query.users.findFirst({
         where: eq(users.id, userId),
-        columns: { email: true, name: true },
+        columns: { email: true, name: true, emailVerified: true },
       });
 
       if (!user?.email) {
         console.error(`No email found for user ${userId}`);
+        return;
+      }
+
+      if (!user.emailVerified) {
+        console.log(
+          `Skipping summary notification for unverified user ${userId}`,
+        );
         return;
       }
 
@@ -393,10 +407,10 @@ export class NotificationService {
 
       const user = await db.query.users.findFirst({
         where: eq(users.id, pref.userId),
-        columns: { email: true, name: true },
+        columns: { email: true, name: true, emailVerified: true },
       });
 
-      if (!user?.email) continue;
+      if (!user?.email || !user.emailVerified) continue;
 
       try {
         await this.sendBirthdayReminderEmail(
