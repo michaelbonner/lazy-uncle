@@ -16,6 +16,10 @@ const SharingSettingsPanel = dynamic(
   () => import("../../../components/SharingSettingsPanel"),
   { ssr: false },
 );
+const PasskeySettingsPanel = dynamic(
+  () => import("../../../components/PasskeySettingsPanel"),
+  { ssr: false },
+);
 const UploadCsvBirthdayForm = dynamic(
   () => import("../../../components/UploadCsvBirthdayForm"),
   { ssr: false },
@@ -31,9 +35,9 @@ const pageDetails: Record<ToolSection, { title: string; description: string }> =
       description: "Review birthdays people sent you and invite more through a private link.",
     },
     settings: {
-      title: "Notification settings",
+      title: "Settings",
       description:
-        "Choose which birthday and sharing updates reach your inbox.",
+        "Manage your email notifications and sign-in passkeys.",
     },
     import: {
       title: "Import birthdays",
@@ -67,7 +71,12 @@ const ToolPage: NextPage<{ section: ToolSection }> = ({ section }) => {
             </div>
           </div>
         )}
-        {section === "settings" && <SharingSettingsPanel />}
+        {section === "settings" && (
+          <div className="space-y-8">
+            <SharingSettingsPanel />
+            <PasskeySettingsPanel />
+          </div>
+        )}
         {section === "import" && (
           <section className="max-w-3xl overflow-hidden rounded-xl border border-rule/70 bg-white">
             <div className="border-b border-rule/70 px-5 py-5 sm:px-7">

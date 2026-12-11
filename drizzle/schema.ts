@@ -166,6 +166,29 @@ export const birthdaySubmissions = pgTable(
   ],
 );
 
+export const passkeys = pgTable(
+  "passkey",
+  {
+    id: text("id").primaryKey().notNull(),
+    name: text("name"),
+    publicKey: text("publicKey").notNull(),
+    userId: text("userId")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    credentialID: text("credentialID").notNull(),
+    counter: integer("counter").notNull(),
+    deviceType: text("deviceType").notNull(),
+    backedUp: boolean("backedUp").notNull(),
+    transports: text("transports"),
+    createdAt: timestamp("createdAt"),
+    aaguid: text("aaguid"),
+  },
+  (table) => [
+    index("passkey_userId_idx").on(table.userId),
+    uniqueIndex("passkey_credentialID_idx").on(table.credentialID),
+  ],
+);
+
 export const notificationPreferences = pgTable("NotificationPreference", {
   id: text("id").primaryKey().notNull(),
   userId: text("userId").notNull().unique(),
@@ -180,9 +203,17 @@ export const notificationPreferences = pgTable("NotificationPreference", {
 export const usersRelations = relations(users, ({ many, one }) => ({
   accounts: many(accounts),
   sessions: many(sessions),
+  passkeys: many(passkeys),
   birthdays: many(birthdays),
   sharingLinks: many(sharingLinks),
   notificationPreference: one(notificationPreferences),
+}));
+
+export const passkeysRelations = relations(passkeys, ({ one }) => ({
+  user: one(users, {
+    fields: [passkeys.userId],
+    references: [users.id],
+  }),
 }));
 
 export const accountsRelations = relations(accounts, ({ one }) => ({
@@ -242,6 +273,7 @@ export const user = users;
 export const session = sessions;
 export const account = accounts;
 export const verification = verifications;
+export const passkey = passkeys;
 
 // Type exports for convenience
 export type User = typeof users.$inferSelect;
@@ -250,6 +282,8 @@ export type Account = typeof accounts.$inferSelect;
 export type NewAccount = typeof accounts.$inferInsert;
 export type Session = typeof sessions.$inferSelect;
 export type NewSession = typeof sessions.$inferInsert;
+export type Passkey = typeof passkeys.$inferSelect;
+export type NewPasskey = typeof passkeys.$inferInsert;
 export type Birthday = typeof birthdays.$inferSelect;
 export type NewBirthday = typeof birthdays.$inferInsert;
 export type VerificationToken = typeof verificationTokens.$inferSelect;

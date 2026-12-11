@@ -50,6 +50,13 @@
       "when": 1790722948478,
       "tag": "0006_account_provider_unique",
       "breakpoints": true
+    },
+    {
+      "idx": 7,
+      "version": "7",
+      "when": 1797017839308,
+      "tag": "0007_low_quasar",
+      "breakpoints": true
     }
   ]
 }
