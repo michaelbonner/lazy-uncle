@@ -139,7 +139,7 @@ async function deploy() {
 				host: HOST,
 				port: APP_PORT,
 				https: true,
-				certificateType: 'letsencrypt',
+				certificateType: 'none',
 				stripPath: false
 			}
 		});
